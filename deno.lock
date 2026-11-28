@@ -3,7 +3,7 @@
   "specifiers": {
     "jsr:@std/assert@1": "1.0.19",
     "jsr:@std/internal@^1.0.12": "1.0.14",
-    "npm:@fortemate/dicechess-engine@0.18.4": "0.18.4"
+    "npm:@fortemate/dicechess-engine@0.19.0": "0.19.0"
   },
   "jsr": {
     "@std/assert@1.0.19": {
@@ -17,14 +17,14 @@
     }
   },
   "npm": {
-    "@fortemate/dicechess-engine@0.18.4": {
-      "integrity": "sha512-88Ny4d4Gm3Ps+Sp4HQVd5if52tHXfVe/s0iyBjceJlCxkiUSykzw0vNHinn1XoY3og+GH82Jm9zvRe2JGs9TaA=="
+    "@fortemate/dicechess-engine@0.19.0": {
+      "integrity": "sha512-ksUEX0YJa4dyGb7bp0RJp7Wdry/XvKBO0LoSMILO8pR42/n9nCwHSI+dUGHsOKKhrNQ3UipD09H2wYdA+aoE4Q=="
     }
   },
   "workspace": {
     "dependencies": [
       "jsr:@std/assert@1",
-      "npm:@fortemate/dicechess-engine@0.18.4"
+      "npm:@fortemate/dicechess-engine@0.19.0"
     ]
   }
 }
