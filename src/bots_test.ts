@@ -1,3 +1,4 @@
+import { DiceChess, type MoveTree } from '@fortemate/dicechess-engine';
 import { assert, assertEquals, assertMatch } from '@std/assert';
 import { BOTS, byRoute, chooseMoves } from './bots.ts';
 import { handleDelivery, sign } from './webhook.ts';
@@ -52,6 +53,20 @@ Deno.test('each route runs its own algorithm', () => {
 
 Deno.test('a position with no legal move yields an empty pass on both routes', () => {
   for (const bot of BOTS) assertEquals(chooseMoves(bot, '4k3/8/8/8/8/8/8/4K3 w - - 0 1 R'), []);
+});
+
+Deno.test('each anchor follows strict en passant eligibility over a full turn', () => {
+  const dfen = '4k3/5p2/8/8/3pP3/8/8/4K3 b - e3 0 1 PPP';
+  const tree = DiceChess.getLegalTurnTree(dfen);
+
+  assert(tree.d4e3, 'the pawn already adjacent at the start of the turn can capture');
+  assertEquals(tree.f7f5?.f5f4?.f4e3, undefined, 'a pawn that arrives later cannot capture en passant');
+
+  for (const bot of BOTS) {
+    let remaining: MoveTree | undefined = tree;
+    for (const move of chooseMoves(bot, dfen)) remaining = remaining?.[move];
+    assertEquals(remaining, {}, `${bot.identity} must return a complete legal turn`);
+  }
 });
 
 // The reason the roster carries a secretEnv per bot rather than one shared key: a delivery signed
